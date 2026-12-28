@@ -1,0 +1,18 @@
+# 生成的程序与安装包
+*.exe
+*.bak
+*.zip
+
+# 用户数据：话术库、配置、卸载标记
+*.xml
+!book.xml
+*.fkb
+*.config.xml
+__fr_uninst_flag__.txt
+*.tmpwrite
+*.log
+
+# 构建产物
+bin/
+obj/
+build/
