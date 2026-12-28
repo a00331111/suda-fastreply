@@ -13,6 +13,7 @@ Windows 本地话术速答工具。常驻托盘，`Alt+X` 随时呼出，输入�
 | `docs/速答_安装使用说明书_v3.2.docx` | 安装使用说明书 |
 | `docs/速答_fkb话术文件规范_v1.0.md` | `.fkb` 话术文件规范，可直接给 AI 用来批量生成合规话术库 |
 | `examples/速答_示例话术.fkb` | 示例话术库，规范的参考样板 |
+| `macos/` | macOS 原生 Swift 版（AppKit + SwiftPM），功能对齐 Windows v3.2 |
 
 ## 功能特性
 
@@ -48,6 +49,28 @@ csc /target:winexe /platform:x64 /optimize+ /codepage:65001 /out:速答_安装�
 
 静默安装：`速答_安装包.exe /S /D=D:\fastreply`
 
+### macOS 原生版（Swift）
+
+`macos/` 为 macOS 原生重写版，纯 Swift + AppKit 程序化 UI，不依赖 Xcode（Command Line Tools 即可），SwiftPM 构建：
+
+```bash
+cd macos
+swift build -c release
+```
+
+产物在 `.build/release/FastReply`。组装 `.app`：
+
+```bash
+APP=FastReply.app
+mkdir -p $APP/Contents/MacOS
+cp .build/release/FastReply $APP/Contents/MacOS/
+cp Info.plist $APP/Contents/
+codesign --force --deep -s - $APP
+open $APP
+```
+
+功能与 Windows 版一致：`⌥X` 全局呼出、即时筛选（含拼音首字母）、单击复制、`.fkb` 图文库读写、多库与合集、置顶、窗口记忆、增删改话术。库目录位于 `~/Library/Application Support/FastReply/Libraries`。详见 `macos/README.md`。
+
 ## .fkb 格式速查
 
 ```
@@ -82,6 +105,7 @@ xxx.fkb (ZIP)
 | v3.0 | 2026-12-23 | 新增 `.fkb` 图文话术库、编辑窗插图、卡片缩略图 |
 | v3.1 | 2026-12-23 | 修复编辑窗「+」不可点击、无法粘贴剪贴板截图 |
 | v3.2 | 2026-12-28 | 修复右键「编辑/删除/窗口置顶」无反应；置顶三入口联动；安装包拆分完整版/纯净版；附带 `.fkb` 规范文档 |
+| v3.2-macOS | 2026-12-28 | 新增 macOS 原生 Swift 版（AppKit，`macos/`），功能对齐 v3.2 |
 
 ## 说明
 
